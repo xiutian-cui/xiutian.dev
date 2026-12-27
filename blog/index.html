@@ -1,0 +1,11 @@
+---
+layout: default
+title: Blog
+---
+<header class="crumb"><a href="/">Xiutian Cui</a></header>
+<main>
+<h1>Blog</h1>
+{% if site.posts.size > 0 %}<ul class="posts">
+{% for post in site.posts %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></li>
+{% endfor %}</ul>{% else %}<p>Nothing here yet.</p>{% endif %}
+</main>

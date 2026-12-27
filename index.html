@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<main class="home">
+<header class="intro">
+<h1>Xiutian Cui</h1>
+<p class="role">AI Engineer</p>
+<p class="links"><a href="https://github.com/xiutian-cui">GitHub</a> <a href="https://www.linkedin.com/in/xiutian-cui-361a8040/">LinkedIn</a>{% if site.posts.size > 0 %} <a href="/blog/">Blog</a>{% endif %}</p>
+</header>
+
+{% if site.posts.size > 0 %}
+<section>
+<h2>Writing</h2>
+<ul class="posts">
+{% for post in site.posts limit:5 %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></li>
+{% endfor %}</ul>
+</section>
+{% endif %}
+</main>
